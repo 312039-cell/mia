@@ -1,0 +1,146 @@
+/* 基本設定 */
+body {
+    background-color: #fffaf0; /* 溫暖的米白色背景 */
+    font-family: "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    color: #4a3e35;
+}
+
+/* 頁首美化 */
+header {
+    background-color: #f9d423; /* 小新經典黃 */
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #e67e22;
+}
+
+header h1 a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6e5b50;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #fff;
+    color: #e67e22;
+}
+
+/* 佈局容器 */
+#box1 {
+    display: flex;
+    max-width: 1200px;
+    margin: 30px auto;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/* 側邊欄美化 */
+aside {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: fit-content;
+    border: 2px solid #6f5e53;
+}
+
+#photo img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 3px solid #f9d423;
+}
+
+/* 主內容區美化 */
+main {
+    flex: 3;
+}
+
+.character-card {
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-left: 8px solid #f9d423; /* 側邊色條 */
+    transition: transform 0.3s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+}
+
+.character-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 10px;
+}
+
+.character-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.tag {
+    background: #ff7f50;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.content ul {
+    padding-left: 20px;
+}
+
+.content li {
+    margin-bottom: 8px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #eee;
+    margin: 30px 0;
+    display: none; /* 因為已經有卡片設計，可以隱藏 hr */
+}
+
+/* 頁尾 */
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #6e5b50;
+    color: #fff;
+    margin-top: 50px;
+}
+
+/* RWD 響應式：手機版自動改為上下堆疊 */
+@media (max-width: 768px) {
+    #box1 {
+        flex-direction: column;
+    }
+    aside {
+        width: 100%;
+    }
+}

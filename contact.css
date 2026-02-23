@@ -1,0 +1,119 @@
+/* 統一色彩變數 */
+:root {
+    --main-brown: #6f5e53;    /* 深棕色 */
+    --light-yellow: #FFDD55;  /* 亮黃色 */
+    --soft-green: #EEFFBB;    /* 淡黃綠 */
+    --bg-white: #ffffff;
+    --input-bg: #f9f9f9;
+}
+
+/* 聯絡卡片主體 - 延續 about.css 的 section 風格 */
+.contact-card {
+    background: var(--bg-white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(111, 94, 83, 0.1);
+    border-top: 10px solid var(--main-brown); /* 延續側邊欄頂部設計 */
+}
+
+/* 標題樣式統一 */
+h2 {
+    color: var(--main-brown);
+    font-size: 1.8rem;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+}
+
+h2::before {
+    content: "●";
+    color: var(--light-yellow);
+    margin-right: 10px;
+}
+
+hr {
+    border: 0;
+    height: 2px;
+    background: var(--soft-green);
+    margin: 15px 0;
+}
+
+.required-note {
+    color: #d9534f;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* 網格排版：延續 box2 的 grid 思路但改用 flex 處理表單 */
+.form-row {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--main-brown);
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+/* 輸入框美化：圓角與背景 */
+.form-group input, 
+.form-group select {
+    background-color: var(--input-bg);
+    border: 2px solid #eee;
+    padding: 12px 20px;
+    border-radius: 50px; /* 依照截圖的橢圓感 */
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    border-color: var(--light-yellow);
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 221, 85, 0.2);
+}
+
+/* 送出按鈕：結合深棕與黃色 Hover */
+.form-submit {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.form-submit button {
+    background-color: var(--main-brown);
+    color: var(--soft-green); /* 使用淡綠色文字增加一致性 */
+    border: none;
+    padding: 15px 80px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 0px #4a3e35;
+}
+
+.form-submit button:hover {
+    background-color: var(--light-yellow);
+    color: var(--main-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* RWD 手機版自動切換為單欄 */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

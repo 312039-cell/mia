@@ -1,0 +1,164 @@
+/* 全體設定 */
+body {
+    background-color: #FFF9E3; /* 溫暖米色背景 */
+    font-family: "Microsoft JhengHei", sans-serif;
+    color: #5D4037;
+    margin: 20px;
+}
+
+#box1 {
+    display: flex;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+header {
+    background-color: #f9d423; /* 小新經典黃 */
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #e67e22;
+}
+
+header h1 a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #6e5b50;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #fff;
+    color: #e67e22;
+}
+
+
+/* 左側側欄 (Aside) */
+aside {
+    flex: 1;
+    background-color: #FFD700; /* 黃色主題 */
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    height: fit-content;
+}
+
+#photo img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+aside p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+#a_text {
+    font-size: 0.9em;
+    background: rgba(255,255,255,0.5);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+/* 右側主內容 (Main) */
+main {
+    flex: 3;
+}
+
+.album-header h2 {
+    color: #FF4D4D; /* 小新紅 */
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.album-header hr {
+    border: 0;
+    height: 3px;
+    background: #FFD700;
+    margin: 10px 0;
+}
+
+/* 相簿網格 (Gallery Grid) */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.caption {
+    background: rgba(255, 77, 77, 0.9);
+    color: white;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+/* 燈箱效果 (Lightbox - 預設隱藏) */
+.lightbox {
+    display: none; /* 需配合 JS 開啟 */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.lightbox-content {
+    max-width: 80%;
+    max-height: 70%;
+    border: 5px solid white;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px; right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}

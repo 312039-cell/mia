@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="likeee.css">
+    <link rel="stylesheet" href="album.css">
+    <style>
+        h2 {
+            color: #EEFFBB;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+       <h1 style="color: #6e5b50;"><a href="index.html">處二忠05周雅琦</a></h1>
+
+        <nav>
+            <ul>
+                <li><a href="about.html">關於蠟筆小新</a></li>
+                <li><a href="like.html">他的興趣</a></li>
+                <li><a href="skill.html">他的專長</a></li>
+                <li><a href="album.html">他的相簿</a></li>
+                <li><a href="contact.html">聯絡我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="box1">
+        <aside>
+            <div id="photo">
+                <img src="img/02.jpg" alt="">
+            </div>
+           <p><b>姓名：</b>野原新之助</p>
+            <p><b>專長：</b>搞笑</p>
+            <p id="a_text">野原新之助，人稱蠟筆小新，是五歲幼稚園生。
+            外表呆萌，言行無厘頭，卻有貼心的一面。
+        常以童言童語戳中大人世界的矛盾，帶來笑聲，也讓人感受家庭與成長的溫暖。</p>
+        </aside>
+        <main>
+    <section class="gallery-header">
+        <h2>野原一家的相簿</h2>
+        <hr>
+        <p>記錄春日部最搗蛋也最溫暖的瞬間</p>
+    </section>
+
+    <section class="image-gallery">
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="img/08.jpg" alt="全家大合照" data-full="image/08.jpg">
+                <div class="caption">全家大合照</div>
+            </div>
+            <div class="gallery-item">
+                <img src="img/18.jpg" alt="小白與小新" data-full="image/18.jpg">
+                <div class="caption">小白與小新</div>
+            </div>
+            <div class="gallery-item">
+                <img src="img/10.jpg" alt="幼稚園時光" data-full="image/10.jpg">
+                <div class="caption">幼稚園時光</div>
+            </div>
+            <div class="gallery-item">
+                <img src="img/11.jpg" alt="廣志與美冴" data-full="image/11.jpg">
+                <div class="caption">廣志與美冴</div>
+            </div>
+            <div class="gallery-item">
+                <img src="img/12.jpg" alt="兄妹情深" data-full="image/12.jpg">
+                <div class="caption">兄妹情深</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+</main>
+       
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const galleryItems = document.querySelectorAll('.gallery-item img');
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                const lightboxCaption = document.getElementById('lightbox-caption');
+                const closeBtn = document.querySelector('.close-btn');
+       
+                galleryItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        lightbox.style.display = 'flex';
+                        lightboxImg.src = item.dataset.full; // 使用 data-full 屬性獲取大圖連結
+                        lightboxCaption.innerHTML = item.alt;
+                    });
+                });
+       
+                closeBtn.addEventListener('click', () => {
+                    lightbox.style.display = 'none';
+                });
+       
+                // 點擊燈箱外部區域也關閉
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) {
+                        lightbox.style.display = 'none';
+                    }
+                });
+       
+                // 鍵盤 ESC 關閉燈箱
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+                        lightbox.style.display = 'none';
+                    }
+                });
+            });
+        </script>
+
+    </div>
+    <footer>
+        <p>copyright © 野原新之助 All Rights Rese</p>
+    </footer>
+</body>
+
+</html>
